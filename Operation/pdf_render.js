@@ -3,8 +3,8 @@ import fs from 'fs';
 import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 
-
-async function readHTMLFile(fileName, fileLocation = './') {
+export default class PDFManager {
+static async #readHTMLFile(fileName, fileLocation = './') {
   const filePath = fileLocation+fileName;
   try {
     
@@ -16,7 +16,7 @@ async function readHTMLFile(fileName, fileLocation = './') {
   }
 }
 
-async function renderPDF(outputFilename, htmlFormat, dataJSON, outputLocation = './') {
+static async #renderPDF(outputFilename, htmlFormat, dataJSON, outputLocation = './') {
     //console.log(htmlFormat);
     try{
         if (htmlFormat == ''){
@@ -63,7 +63,7 @@ async function renderPDF(outputFilename, htmlFormat, dataJSON, outputLocation = 
     }
 }
 
-async function readPDFConfiguration(PDFConfigID){
+static async #readPDFConfiguration(PDFConfigID){
     const data = await readFile('../Configuration/config/pdf_output_settings.json');
     const PDFConfigurations = JSON.parse(data).PDFConfigurations;
     let PDFConfiguration;
@@ -88,7 +88,7 @@ async function readPDFConfiguration(PDFConfigID){
 
 }
 
-async function loadDataFile(dataFilePath){
+static async #loadDataFile(dataFilePath){
     try{
         const data = await readFile(dataFilePath);
         const dataJSON = JSON.parse(data);
@@ -98,19 +98,19 @@ async function loadDataFile(dataFilePath){
     }
 }
 
-export default async function generatePDF(dataFilePath){
+static async generatePDF(dataFilePath){
     try{
-        const PDFConfiguration = await readPDFConfiguration(0);
+        const PDFConfiguration = await this.#readPDFConfiguration(0);
         //console.log(PDFConfiguration);
-        const data = await loadDataFile('./datafiles/example_datafile.json');
+        const data = await this.#loadDataFile('./datafiles/example_datafile.json');
         //console.log(data); 
         const htmlContent = await readFile(PDFConfiguration.HTMLFormatFile, 'utf-8');
         //console.log(htmlContent);
-        renderPDF(PDFConfiguration.fileNameFormat, htmlContent, data, PDFConfiguration.outputLocation);
+        this.#renderPDF(PDFConfiguration.fileNameFormat, htmlContent, data, PDFConfiguration.outputLocation);
         return true;
     } catch (error){
         console.error('Error generating PDF: ', error);
         return false;
     }
 }
-
+}
