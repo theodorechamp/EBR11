@@ -1,12 +1,18 @@
 import { OPCUAClient, AttributeIds, DataType } from "node-opcua";
 
-abstract class abstractTag {
+export abstract class abstractTag {
     defaultValue: any;
     options?: any[];
+    name: string;
+    description: string;
+    type: string;
 
-    constructor(    public name: string, 
-                    public description: string, 
-                    public type: string) {
+    constructor(    name: string, 
+                    description: string, 
+                    type: string) {
+        this.name = name;
+        this.description = description;
+        this.type = type;
 
     }
 
@@ -47,7 +53,7 @@ abstract class abstractTag {
     
 }
 
-class triggerTag extends abstractTag {
+export class triggerTag extends abstractTag {
     constructor(name: string, 
                 description: string) {
         super(name, description, 'trigger');
@@ -58,7 +64,7 @@ class triggerTag extends abstractTag {
     }
 }
 
-abstract class abstractMeasurementTag extends abstractTag {
+export abstract class abstractMeasurementTag extends abstractTag {
     triggerTag: booleanTag;
 
     constructor(name: string, 
@@ -70,7 +76,7 @@ abstract class abstractMeasurementTag extends abstractTag {
     }
 }
 
-class booleanTag extends abstractMeasurementTag {
+export class booleanTag extends abstractMeasurementTag {
 
     defaultValue: boolean;
 
@@ -89,7 +95,7 @@ class booleanTag extends abstractMeasurementTag {
     }
 }
 
-class stringTag extends abstractMeasurementTag {
+export class stringTag extends abstractMeasurementTag {
     defaultValue: string;
 
     constructor(name: string, 
@@ -109,7 +115,7 @@ class stringTag extends abstractMeasurementTag {
 
 }
 
-class numberTag extends abstractMeasurementTag {
+export class numberTag extends abstractMeasurementTag {
     defaultValue: number;
 
     constructor(name: string, 
@@ -127,7 +133,7 @@ class numberTag extends abstractMeasurementTag {
     }
 }
 
-class TagFactory {
+export class TagFactory {
     static createTag(name: string, 
                      description: string,
                      type: string, 

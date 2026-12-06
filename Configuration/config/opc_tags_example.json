@@ -1,44 +1,38 @@
 {
-    "trigger_tags" : [
+    "triggerTags" : [
         {
-            "start_batch" : {
-                "type": "boolean",
-                "tag_name": "start_batch",
-                "special_case": "start_batch_trigger"
-            }
+            "type": "boolean",
+            "tagName": "start_batch",
+            "specialCase": "start_batch_trigger"
         },
         {
-            "end_batch" : {
-                "type": "boolean",
-                "tag_name": "end_batch",
-                "special_case": "end_batch_trigger"
-            }
+            "type": "boolean",
+            "tagName": "end_batch",
+            "specialCase": "end_batch_trigger"
+        },
+        {
+            "type": "boolean",
+            "tagName": "end_step"
         }
     ],
 
-    "parameter_tags" : [
+    "parameterTags" : [
         {
-            "HE100 Readout" : {
-                "type" : "real",
-                "tag_name": "HE100_readout",
-                "recording_config" : {
-                    "trigger_based" : true,
-                    "trigger_tag"   : "end_step"
-                 }
-            }
+            "type" : "real",
+            "tagName": "HE100_readout",
+            "recordingConfig" : {
+                "triggerBased" : true,
+                "triggerTag"   : "end_step"
+                }
         },
         {
-            "HE100 Enabled" : {
-                "type": "real",
-                "tag_name": "HE100_enabled",
-                "recording_config" : {
-                    "trigger_based" : true,
-                    "trigger_tag"   : "end_step"
-                }
-
+            "type": "boolean",
+            "tagName": "HE100_enabled",
+            "recordingConfig" : {
+                "triggerBased" : true,
+                "triggerTag"   : "end_step"
             }
-        }
+
+        }   
     ]
-
-
 }
