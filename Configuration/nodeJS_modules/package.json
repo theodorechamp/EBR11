@@ -1,18 +1,21 @@
 {
-  "name": "ebr11-node-modules",
-  "version": "1.0.0",
-  "private": true,
-  "main": "bootstrap.js",
-  "type":"module",
-  "scripts": {
-    "start": "node bootstrap.js"
-  },
-  "dependencies": {
-    "dotenv": "^16.4.7",
-    "express": "^4.22.3",
-    "node-opcua": "^2.187.3",
-    "pg": "^8.23.1",
-    "typescript": "^7.0.2",
-    "winston": "^3.17.0"
-  }
+	"name": "ebr11-node-modules",
+	"version": "1.0.0",
+	"private": true,
+	"main": "bootstrap.js",
+	"type": "module",
+	"scripts": {
+		"start": "node bootstrap.js"
+	},
+	"dependencies": {
+		"dotenv": "^16.4.7",
+		"express": "^4.22.3",
+		"node-opcua": "^2.187.3",
+		"pg": "^8.23.1",
+		"typescript": "^7.0.2",
+		"winston": "^3.17.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.10"
+	}
 }

@@ -1,22 +1,25 @@
 {
-  "name": "operation",
-  "version": "1.0.0",
-  "description": "",
-  "license": "ISC",
-  "author": "theodorechamp",
-  "type": "module",
-  "main": "main.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "dependencies": {
-    "jsdom": "^30.1.3",
-    "node-opcua": "^2.182.2",
-    "pg": "^8.23.1",
-    "puppeteer": "^25.16.0",
-    "yocto-queue": "^1.2.2"
-  },
-  "allowScripts": {
-    "puppeteer@25.16.0": true
-  }
+	"name": "operation",
+	"version": "1.0.0",
+	"description": "",
+	"license": "ISC",
+	"author": "theodorechamp",
+	"type": "module",
+	"main": "main.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"dependencies": {
+		"jsdom": "^30.1.3",
+		"node-opcua": "^2.182.2",
+		"pg": "^8.23.1",
+		"puppeteer": "^25.16.0",
+		"yocto-queue": "^1.2.2"
+	},
+	"allowScripts": {
+		"puppeteer@25.16.0": true
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.10"
+	}
 }
