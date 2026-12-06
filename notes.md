@@ -25,7 +25,7 @@ OPC Write trigger -> NodeJS requests data and creates a PDF from data
 
 In this phase, 3 major parts are configured: OPC UA tags are declared, the PostgreSQL server is configured with the appropriate tables created, and the resulting Electronic Batch Record (EBR) is formatted, with an example EBR to be generated.
 
-Currently all configuration happens via configuration files and the user responsible for ensuring that this configuration happens correctly. In the future, ideally there would be several user dialogs to set this up
+Currently all configuration happens via configuration files and the user responsible for ensuring that this configuration happens correctly. In the future, ideally there would be several user dialogs to set this up.
 
 
 ## Configuration
@@ -47,6 +47,67 @@ There are only a few required tags, they are mostly "trigger" tags. Trigger tags
 
 The output PDF is created using an HTML file to define the formating for this PDF. The npm package puppeteer is used to render this HTML into a PDF and save the output.
 
+### SQL Server Architecture 
+
+The SQL server is relations are set up during the configuration phase of the program. The schema  will always create ____ tables. 
+
+Table Run
+
+```mermaid
+erDiagram
+
+    configuration_record {
+        serial id PK
+        TIMESTAMP created_on
+        VARCHAR(20) user
+    }
+
+    states ||--o{ bool_values : "assigned to" 
+    states ||--o{ float_values : "assigned to"
+    states ||--o{ string_values : "assigned to"
+    states ||--o{ runs : "assigned to"
+    states {
+        serial id PK
+        TIMESTAMP time_start
+        TIMESTAMP time_end
+        VARCHAR(20) status
+        VARCHAR(256) name
+
+    }
+    
+    runs {
+        serial id PK
+        TIMESTAMP time_start
+        TIMESTAMP time_end
+        VARCHAR(20) status
+        VARCHAR(256) name
+        JSONB data
+
+    }
+    bool_values {
+        BIGSERIAL id PK
+        INT run_id FK
+        TIMESTAMP time
+        VARCHAR(50) name
+        BOOL value
+    }
+
+    float_values {
+        BIGSERIAL id PK
+        INT run_id FK
+        TIMESTAMP time
+        VARCHAR(50) name
+        FLOAT value
+    }
+
+    string_values {
+        BIGSERIAL id PK
+        INT run_id FK
+        TIMESTAMP time
+        VARCHAR(50) name
+        VARCHAR(255) value
+    }
+```
 
 
 

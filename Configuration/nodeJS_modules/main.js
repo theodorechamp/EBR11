@@ -3,73 +3,76 @@ import { AttributeIds, OPCUAClient, StatusCode } from "node-opcua";
 import { Pool } from "pg";
 import { logger } from "./datalogger.js";
 
-//const endpointUrl = "opc.tcp://opcuademo.sterfive.com:26543";
-const endpointUrl = "opc.tcp://localhost:4334/UA/MyLittleServer";
-const client = OPCUAClient.create({ endpointMustExist: false });
 
-await client.withSessionAsync(endpointUrl, async (session) => {
-	logger.info("Checking OPCUA session...");
 
-	const i = 85;
-	const objects = await session.browse({
-		includeSubtypes: true,
-		nodeId: `i=${i}`,
-		resultMask: 0x3f,
-	}); // ObjectsFolder
+async function testOPCUAConnection() {
+	const endpointUrl = "opc.tcp://localhost:4334/UA/MyLittleServer";
+	const client = OPCUAClient.create({ endpointMustExist: false });
 
-	//console.log(objects);
-	console.table(
-		objects.references.map((ref) => ({
-			browseName: `${ref.browseName.namespaceIndex}:${ref.browseName.name}`,
-			nodeId: ref.nodeId.toString(),
-		})),
-	);
+	await client.withSessionAsync(endpointUrl, async (session) => {
+		logger.info("Checking OPCUA session...");
 
-	//Get ServerDevice and browse children
-	const deviceName = "ServerDevice";
-	const device = objects.references.find(
-		(ref) => ref.browseName.name === deviceName,
-	);
+		const i = 85;
+		const objects = await session.browse({
+			includeSubtypes: true,
+			nodeId: `i=${i}`,
+			resultMask: 0x3f,
+		}); // ObjectsFolder
 
-	if (!device) {
-		throw new Error(`Device ${deviceName} was not found`);
-	}
+		//console.log(objects);
+		console.table(
+			objects.references.map((ref) => ({
+				browseName: `${ref.browseName.namespaceIndex}:${ref.browseName.name}`,
+				nodeId: ref.nodeId.toString(),
+			})),
+		);
 
-	const children = await session.browse({
-		includeSubtypes: true,
-		nodeId: device.nodeId,
-		resultMask: 0x3f,
-	});
-	console.table(
-		children.references.map((ref) => ({
-			browseName: `${ref.browseName.namespaceIndex}:${ref.browseName.name}`,
-			nodeId: ref.nodeId.toString(),
-		})),
-	);
+		//Get ServerDevice and browse children
+		const deviceName = "ServerDevice";
+		const device = objects.references.find(
+			(ref) => ref.browseName.name === deviceName,
+		);
 
-	//Get ServerHealthCheck variable
-	const variableName = "ServerHealthCheck";
-	const variable = children.references.find(
-		(ref) => ref.browseName.name === variableName,
-	);
+		if (!device) {
+			throw new Error(`Device ${deviceName} was not found`);
+		}
 
-	if (!variable) {
-		throw new Error(`Variable ${variableName} was not found`);
-	}
-	const dataValue = await session.read({
-		nodeId: variable.nodeId,
-		attributeId: AttributeIds.Value,
-	});
-
-	if (dataValue.statusCode.isGood()) {
-		logger.info("OPCUA session validated.");
-		logger.verbose(`Value pulled: ${dataValue.value.value}`);
-	} else {
-		logger.error("Could not validate OPCUA session, returning error: ", {
-			message: dataValue.statusCode.toString(),
+		const children = await session.browse({
+			includeSubtypes: true,
+			nodeId: device.nodeId,
+			resultMask: 0x3f,
 		});
-	}
-});
+		console.table(
+			children.references.map((ref) => ({
+				browseName: `${ref.browseName.namespaceIndex}:${ref.browseName.name}`,
+				nodeId: ref.nodeId.toString(),
+			})),
+		);
+
+		//Get ServerHealthCheck variable
+		const variableName = "ServerHealthCheck";
+		const variable = children.references.find(
+			(ref) => ref.browseName.name === variableName,
+		);
+
+		if (!variable) {
+			throw new Error(`Variable ${variableName} was not found`);
+		}
+		const dataValue = await session.read({
+			nodeId: variable.nodeId,
+			attributeId: AttributeIds.Value,
+		});
+
+		if (dataValue.statusCode.isGood()) {
+			logger.info("OPCUA session validated.");
+			logger.verbose(`Value pulled: ${dataValue.value.value}`);
+		} else {
+			logger.error("Could not validate OPCUA session, returning error: ", {
+				message: dataValue.statusCode.toString(),
+			});
+		}
+	});
+}
 
 const app = express();
 const port = process.env.NODE_PORT;
@@ -115,7 +118,7 @@ if (process.env.AUTOCHECK_SQLHEALTH) {
 	logger.info(
 		"Autochecking health of SQL server connection (To disable set AUTOCHECK_SQLHEALTH flag false)",
 	);
-	checkServerHealth();
+	await checkServerHealth();
 }
 
 // ###########################
